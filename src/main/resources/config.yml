@@ -1,0 +1,65 @@
+# Lobi dünyasının adı
+world: lobi
+
+# Oyuncunun doğacağı yer
+spawn:
+  x: 371.452
+  y: -10.0
+  z: 103.567
+  yaw: 0.0
+  pitch: 0.0
+
+# Bu dünyalardaki oyuncular lobiye ışınlanmaz
+# (girişte olduğu yerde kalır, ölünce kendi dünyasında doğar)
+no-lobby-worlds:
+  - pvp
+
+# Lobiye atılmayan dünyalarda ölünce doğulacak yer
+# (burada olmayan dünya, kendi dünya spawn'ında doğar)
+world-spawns:
+  pvp:
+    x: 0.468
+    y: 125.0
+    z: 0.489
+    yaw: 0.0
+    pitch: 0.0
+
+auth:
+  login-timeout-seconds: 60
+  min-password-length: 4
+
+scoreboard:
+  title: "&6&lLOBİ"
+  update-ticks: 20
+  lines:
+    - "&7&m-------------------"
+    - "&fOyuncu: &e%player%"
+    - " "
+    - "&fLobide: &a%online%"
+    - "&fSunucuda: &a%total%"
+    - "&fPing: &b%ping%ms"
+    - "  "
+    - "&eplay.sunucuadi.com"
+
+# PvP NPC'si (bloklardan model)
+npc:
+  # NPC'ye sağ tıklayınca çalışacak komut (%player% = tıklayan oyuncu)
+  command: "mv tp %player% pvp"
+  # true: konsol çalıştırır (oyuncuya Multiverse yetkisi gerekmez)
+  # false: oyuncu kendisi çalıştırır (komutu "mv tp pvp" yap, yetki gerekir)
+  run-as-console: true
+  # Hologramdaki %pvp_online% için sayılacak dünya
+  target-world: pvp
+  message: "&aPvP dünyasına ışınlanıyorsun..."
+  # Bu mesafedeki oyuncuya doğru döner
+  look-range: 8.0
+  # Bu mesafede oyuncu varsa animasyon oynar (performans için)
+  animate-range: 32.0
+  # NPC'nin etrafında dönen kırmızı küreler
+  orbs: true
+  # Hologramın yüksekliği (model 2.1 blok boyunda)
+  hologram-height: 2.75
+  hologram:
+    - "&c&lPVP ARENA"
+    - "&7Sağ tıkla ve savaşa katıl!"
+    - "&e%pvp_online% &7oyuncu savaşta"

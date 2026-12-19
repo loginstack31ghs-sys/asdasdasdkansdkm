@@ -1,0 +1,31 @@
+name: LobiPlugin
+version: '${project.version}'
+main: me.lobi.LobiPlugin
+api-version: '1.21'
+softdepend: [Multiverse-Core]
+description: Lobi dünyası, register/login, scoreboard ve PvP NPC'si
+
+commands:
+  register:
+    description: Kayıt ol
+    usage: /register <şifre> <şifre tekrar>
+    aliases: [reg]
+  login:
+    description: Giriş yap
+    usage: /login <şifre>
+    aliases: [l]
+  lobi:
+    description: Yönetim komutu
+    usage: /lobi reload
+    permission: lobi.admin
+  lobinpc:
+    description: NPC yerleştir / kaldır
+    usage: /lobinpc <ekle|sil|liste|yenile>
+    aliases: [lnpc]
+    permission: lobi.npc
+
+permissions:
+  lobi.admin:
+    default: op
+  lobi.npc:
+    default: op
